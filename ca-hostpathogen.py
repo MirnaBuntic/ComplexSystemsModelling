@@ -10,7 +10,7 @@ height = 50
 initialInfections = 25
 infectionRate = 0.85
 regrowthRate = 0.15
-
+maxSteps = 100
 
 vaccinationRate = 0.20
 
@@ -110,5 +110,31 @@ def update():
 
     config, nextConfig = nextConfig, config
 
-pycxsimulator.GUI().start(func=[initialize, observe, update])
+def run_simulation(vaccinatedCells=None):
+    initialize(vaccinatedCells)
+
+    infectionHistory = []
+
+    #Count initial infections
+    infectedCount = np.count_nonzero(config == INFECTED)
+    infectionHistory.append(infectedCount)
+
+    #Run the epidemic simulation
+    for step in range(maxSteps):
+
+        if infectedCount == 0:
+            break
+
+        update()
+
+        infectedCount = np.count_nonzero(config == INFECTED)
+        infectionHistory.append(infectedCount)
+
+    cumulativeInfections = sum(infectionHistory)
+
+    return cumulativeInfections, infectionHistory
+
+#pycxsimulator.GUI().start(func=[initialize, observe, update])
+
+
 
