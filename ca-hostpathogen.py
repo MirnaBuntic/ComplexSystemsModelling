@@ -85,8 +85,12 @@ def update():
                         if config[(y+dy)%height, (x+dx)%width] == 2:
                             if random() < infectionRate:
                                 state = 2
-            else:
-                state = 0
+
+            elif state == INFECTED:
+                state == EMPTY
+
+            elif state == VACCINATED:
+                state == VACCINATED
 
             nextConfig[y, x] = state
 
