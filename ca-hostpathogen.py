@@ -116,7 +116,7 @@ def run_simulation(vaccinatedCells=None):
     infectionHistory = []
 
     #Count initial infections
-    infectedCount = np.count_nonzero(config == INFECTED)
+    infectedCount = int(np.count_nonzero(config == INFECTED))
     infectionHistory.append(infectedCount)
 
     #Run the epidemic simulation
@@ -127,14 +127,31 @@ def run_simulation(vaccinatedCells=None):
 
         update()
 
-        infectedCount = np.count_nonzero(config == INFECTED)
+        infectedCount = int(np.count_nonzero(config == INFECTED))
         infectionHistory.append(infectedCount)
 
     cumulativeInfections = sum(infectionHistory)
 
     return cumulativeInfections, infectionHistory
 
+def run_baseline(runs=5):
+    results = []
+
+    for i in range(runs):
+        totalInfections, history = run_simulation()
+
+        results.append(totalInfections)
+
+        print("Run", i + 1, "- Infections:", totalInfections)
+
+    print("Mean infections:", np.mean(results))
+    print("Standard deviation:", np.std(results, ddof=1))
+
+    return results
+
 #pycxsimulator.GUI().start(func=[initialize, observe, update])
+
+baseLineResults = run_baseline(5)
 
 
 
