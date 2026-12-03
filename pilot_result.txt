@@ -1,0 +1,19 @@
+Baseline pilot experiment
+
+Grid size: 50 x 50
+Initial infections: 25
+Infection rate: 0.85
+Regrowth rate: 0.15
+Vaccination rate: 0.20
+Vaccination budget: 500
+Maximum time steps: 100
+Number of simulations: 5
+
+Results:
+Run 1 - Infections: 35330
+Run 2 - Infections: 35441
+Run 3 - Infections: 34594
+Run 4 - Infections: 34961
+Run 5 - Infections: 35450
+Mean infections: 35155.2
+Standard deviation: 371.417150923325
