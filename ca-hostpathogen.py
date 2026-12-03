@@ -2,6 +2,7 @@ import pycxsimulator
 import matplotlib
 from pylab import *
 import numpy as np
+from matplotlib.colors import ListedColormap
 
 # Model parameters
 width = 50
@@ -61,7 +62,15 @@ def initialize(vaccinatedCells=None):
 
 def observe():
     cla()
-    imshow(config, vmin = 0, vmax = 2, cmap = cm.jet)
+
+    colors = ListedColormap([
+        'blue',
+        'green',
+        'red',
+        'purple'
+    ])
+
+    imshow(config, vmin = 0, vmax = 3, cmap = colors, interpolation='nearest')
     axis('image')
     title('t = ' + str(time))
 
@@ -78,7 +87,7 @@ def update():
             if state == EMPTY:
                 for dx in range(-1, 2):
                     for dy in range(-1, 2):
-                        neighbor = config[(y+dy)%height, (x,dx)%width]
+                        neighbor = config[(y+dy)%height, (x+dx)%width]
 
                         if neighbor == HEALTHY or neighbor == VACCINATED:
                             if random() < regrowthRate:
@@ -92,10 +101,10 @@ def update():
                                 state = INFECTED
 
             elif state == INFECTED:
-                state == EMPTY
+                state = EMPTY
 
             elif state == VACCINATED:
-                state == VACCINATED
+                state = VACCINATED
 
             nextConfig[y, x] = state
 
