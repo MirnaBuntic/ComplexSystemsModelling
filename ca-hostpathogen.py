@@ -31,21 +31,33 @@ def random_vaccination():
 
     return vaccinatedCells
 
-def initialize():
+def initialize(vaccinatedCells=None):
     global time, config, nextConfig
 
     time = 0
-    
-    config = zeros([height, width])
-    for x in range(width):
-        for y in range(height):
-            if random() < initProb:
-                state = 2
-            else:
-                state = 1
-            config[y, x] = state
 
-    nextConfig = zeros([height, width])
+    #Grid of healthy individuals
+    config = np.full((height, width), HEALTHY)
+
+    #Vaccination
+    if vaccinatedCells is None:
+        vaccinatedCells = random_vaccination()
+
+    config.flat[vaccinatedCells] = VACCINATED 
+
+    unvaccinatedCells = np.flatnonzero(config == HEALTHY)
+
+    #Infections
+    infectedCells = np.random.choice(
+        unvaccinatedCells,
+        size=initialInfections,
+        replace=False
+    )
+
+    config.flat[infectedCells] = INFECTED
+
+    #New grid for next time step
+    nextConfig = np.zeros_like(config)
 
 def observe():
     cla()
