@@ -1,5 +1,7 @@
 Baseline pilot experiment
 
+Model parameters:
+
 Grid size: 50 x 50
 Initial infections: 25
 Infection rate: 0.85
@@ -10,6 +12,7 @@ Maximum time steps: 100
 Number of simulations: 5
 
 Results:
+
 Run 1 - Infections: 35330
 Run 2 - Infections: 35441
 Run 3 - Infections: 34594
