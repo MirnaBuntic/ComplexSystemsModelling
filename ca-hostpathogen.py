@@ -1,12 +1,23 @@
 import pycxsimulator
 import matplotlib
 from pylab import *
+import numpy as np
 
+# Model parameters
 width = 50
 height = 50
-initProb = 0.01
+initialInfections = 25
 infectionRate = 0.85
 regrowthRate = 0.15
+
+
+vaccinationRate = 0.20
+
+#Cell states
+EMPTY = 0
+HEALTHY = 1
+INFECTED = 2
+VACCINATED = 3
 
 def initialize():
     global time, config, nextConfig
