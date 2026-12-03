@@ -73,18 +73,23 @@ def update():
     for x in range(width):
         for y in range(height):
             state = config[y, x]
-            if state == 0:
+
+            #Regrowth
+            if state == EMPTY:
                 for dx in range(-1, 2):
                     for dy in range(-1, 2):
-                        if config[(y+dy)%height, (x+dx)%width] == 1:
+                        neighbor = config[(y+dy)%height, (x,dx)%width]
+
+                        if neighbor == HEALTHY or neighbor == VACCINATED:
                             if random() < regrowthRate:
-                                state = 1
-            elif state == 1:
+                                state = HEALTHY
+            #Infection
+            elif state == HEALTHY:
                 for dx in range(-1, 2):
                     for dy in range(-1, 2):
-                        if config[(y+dy)%height, (x+dx)%width] == 2:
+                        if config[(y+dy)%height, (x+dx)%width] == INFECTED:
                             if random() < infectionRate:
-                                state = 2
+                                state = INFECTED
 
             elif state == INFECTED:
                 state == EMPTY
@@ -97,3 +102,4 @@ def update():
     config, nextConfig = nextConfig, config
 
 pycxsimulator.GUI().start(func=[initialize, observe, update])
+
