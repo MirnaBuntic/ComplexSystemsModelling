@@ -19,6 +19,18 @@ HEALTHY = 1
 INFECTED = 2
 VACCINATED = 3
 
+def random_vaccination():
+    totalCells = width * height
+    vaccinationBudget = int(totalCells * vaccinationRate)
+
+    vaccinatedCells = np.random.choice(
+        totalCells,
+        size=vaccinationBudget,
+        replace=False
+    )
+
+    return vaccinatedCells
+
 def initialize():
     global time, config, nextConfig
 
