@@ -232,6 +232,21 @@ def evolve(generations=30, populationSize=5, fitnessRuns=5):
 
     return bestCandidate, fitnessHistory
 
+def run_evolve(vaccinatedCells, runs=5):
+    results = []
+
+    for i in range(runs):
+        totalInfections, history = run_simulation(vaccinatedCells)
+
+        results.append(totalInfections)
+
+        print("Run", i + 1, "- Infections:", totalInfections)
+
+    print("Mean infections:", np.mean(results))
+    print("Standard deviation:", np.std(results, ddof=1))
+
+    return results
+
 #pycxsimulator.GUI().start(func=[initialize, observe, update])
 
 #baseLineResults = run_baseline(5)
