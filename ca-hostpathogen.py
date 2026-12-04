@@ -159,6 +159,32 @@ def fitness(vaccinatedCells, runs=5):
 
     return np.mean(results)
 
+def mutate(vaccinatedCells, swaps=3):
+
+    mutatedCells = vaccinatedCells.copy()
+
+    #Unvaccinated cells
+    allCells = np.arange(width * height)
+    unvaccinatedCells = np.setdiff1d(allCells, vaccinatedCells)
+
+    #Vaccinations to replace
+    positions = np.random.choice(
+        len(mutatedCells),
+        size=swaps,
+        replace=False
+    )
+
+    #New vaccination locations
+    newCells = np.random.choice(
+        unvaccinatedCells,
+        size=swaps,
+        replace=False
+    )
+
+    mutatedCells[positions] = newCells
+
+    return mutatedCells
+
 #pycxsimulator.GUI().start(func=[initialize, observe, update])
 
 #baseLineResults = run_baseline(5)
