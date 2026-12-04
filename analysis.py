@@ -105,8 +105,9 @@ plt.title("Fitness development over generations")
 plt.legend()
 plt.grid(alpha=0.3)
 plt.tight_layout()
+plt.savefig("figures/fitness_development.png", dpi=300)
 
-#Boxplot
+#Boxplot (baseline vs evolved)
 baselineResults = np.concatenate(allBaselineResults)
 evolvedResults = np.concatenate(allEvolvedResults)
 
@@ -122,7 +123,29 @@ plt.ylabel("Cumulative infection events")
 plt.title("Comparison of vaccination strategies")
 plt.grid(axis="y", alpha=0.3)
 plt.tight_layout()
+plt.savefig("figures/vaccination_comparison.png", dpi=300)
 
+
+#Plot improvement for each experiment
+plt.figure(figsize=(8, 6))
+
+plt.bar(range(1, 6), allImprovements)
+
+plt.axhline(
+    meanImprovement,
+    color="black",
+    linestyle="--",
+    label="Mean improvement"
+)
+
+plt.xlabel("Experiment")
+plt.ylabel("Improvement (%)")
+plt.title("Improvement of evolved vaccination")
+plt.xticks(range(1, 6))
+plt.legend()
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig("figures/improvement.png", dpi=300)
 
 
 plt.show()
