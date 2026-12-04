@@ -1,0 +1,565 @@
+FINAL EXPERIMENTS
+
+Model parameters:
+Grid width: 50
+Grid height: 50
+Total cells: 2500
+Initial infections: 25
+Infection rate per infected neighbor: 0.85
+Regrowth rate per healthy or vaccinated neighbor: 0.15
+Vaccination rate: 0.20 
+Vaccination budget: 500
+Maximum time steps: 100
+Neighborhood: Moore neighborhood (8 neighbors)
+Boundary conditions: Periodic
+Update method: Synchronous
+Vaccine effectiveness: 100%
+Immunity duration: Permanent throughout the simulation
+
+Evolutionary parameters:
+Evolutionary method: (1+4) Evolution Strategy
+Number of generations: 30 (excluding generation 0)
+Population size: 5
+Fitness simulations per candidate: 5
+Mutation method: Swap mutation
+Vaccination swaps per mutation: 3
+Selection method: Lowest fitness value
+Fitness function: Mean cumulative infection events
+Optimization objective: Minimization
+Crossover: None
+
+Evaluation parameters:
+Independent evolutionary runs: 5
+Baseline simulations per experiment: 30
+Evolved strategy simulations per experiment: 30
+Total baseline evaluation simulations: 150
+Total evolved evaluation simulations: 150
+Total optimization simulations: 3875
+Total epidemic simulations: 4175
+
+Random seeds:
+| Experiment | Evolution | Baseline | Evolved evaluation |
+
+|      1     |    101    |    201   |        301         |
+|      2     |    102    |    202   |        302         |
+|      3     |    103    |    203   |        303         |
+|      4     |    104    |    204   |        304         |
+|      5     |    105    |    205   |        305         |
+
+
+
+Results:
+Experiment 1
+Generation 0 - Best fitness: 34708.2
+Generation 1 - Best fitness: 34507.8
+Generation 2 - Best fitness: 34669.2
+Generation 3 - Best fitness: 34549.6
+Generation 4 - Best fitness: 34635.2
+Generation 5 - Best fitness: 34744.8
+Generation 6 - Best fitness: 34552.6
+Generation 7 - Best fitness: 34562.6
+Generation 8 - Best fitness: 34555.6
+Generation 9 - Best fitness: 34631.4
+Generation 10 - Best fitness: 34378.8
+Generation 11 - Best fitness: 34427.6
+Generation 12 - Best fitness: 34617.6
+Generation 13 - Best fitness: 34502.0
+Generation 14 - Best fitness: 34306.8
+Generation 15 - Best fitness: 34387.2
+Generation 16 - Best fitness: 34134.4
+Generation 17 - Best fitness: 34209.0
+Generation 18 - Best fitness: 34152.2
+Generation 19 - Best fitness: 34363.0
+Generation 20 - Best fitness: 34178.4
+Generation 21 - Best fitness: 34357.0
+Generation 22 - Best fitness: 34344.8
+Generation 23 - Best fitness: 34330.8
+Generation 24 - Best fitness: 34353.6
+Generation 25 - Best fitness: 34084.0
+Generation 26 - Best fitness: 34323.6
+Generation 27 - Best fitness: 34279.0
+Generation 28 - Best fitness: 34315.4
+Generation 29 - Best fitness: 33995.4
+Generation 30 - Best fitness: 34252.6
+
+Random vaccination:
+Run 1 - Infections: 35332
+Run 2 - Infections: 34387
+Run 3 - Infections: 35233
+Run 4 - Infections: 34866
+Run 5 - Infections: 34677
+Run 6 - Infections: 35606
+Run 7 - Infections: 34457
+Run 8 - Infections: 35540
+Run 9 - Infections: 34819
+Run 10 - Infections: 34756
+Run 11 - Infections: 35024
+Run 12 - Infections: 35222
+Run 13 - Infections: 34648
+Run 14 - Infections: 35001
+Run 15 - Infections: 35532
+Run 16 - Infections: 34671
+Run 17 - Infections: 35562
+Run 18 - Infections: 35056
+Run 19 - Infections: 34832
+Run 20 - Infections: 35134
+Run 21 - Infections: 35025
+Run 22 - Infections: 35204
+Run 23 - Infections: 35226
+Run 24 - Infections: 34781
+Run 25 - Infections: 34512
+Run 26 - Infections: 35455
+Run 27 - Infections: 35193
+Run 28 - Infections: 34826
+Run 29 - Infections: 35829
+Run 30 - Infections: 34708
+Mean infections: 35037.13333333333
+Standard deviation: 372.4962145915814
+
+Evolved vaccination:
+Run 1 - Infections: 33929
+Run 2 - Infections: 34437
+Run 3 - Infections: 34385
+Run 4 - Infections: 34289
+Run 5 - Infections: 34717
+Run 6 - Infections: 34883
+Run 7 - Infections: 34805
+Run 8 - Infections: 34836
+Run 9 - Infections: 34651
+Run 10 - Infections: 34227
+Run 11 - Infections: 34118
+Run 12 - Infections: 34160
+Run 13 - Infections: 34353
+Run 14 - Infections: 34942
+Run 15 - Infections: 34637
+Run 16 - Infections: 34566
+Run 17 - Infections: 34634
+Run 18 - Infections: 34634
+Run 19 - Infections: 34629
+Run 20 - Infections: 34420
+Run 21 - Infections: 34569
+Run 22 - Infections: 34644
+Run 23 - Infections: 34712
+Run 24 - Infections: 34668
+Run 25 - Infections: 34402
+Run 26 - Infections: 34810
+Run 27 - Infections: 34624
+Run 28 - Infections: 34606
+Run 29 - Infections: 34165
+Run 30 - Infections: 34794
+Mean infections: 34541.53333333333
+Standard deviation: 250.7403841224725
+
+Improvement (%): 1.4144992836171868
+
+Experiment 2
+Generation 0 - Best fitness: 34773.4
+Generation 1 - Best fitness: 34628.8
+Generation 2 - Best fitness: 34558.0
+Generation 3 - Best fitness: 34656.2
+Generation 4 - Best fitness: 34485.6
+Generation 5 - Best fitness: 34572.8
+Generation 6 - Best fitness: 34540.8
+Generation 7 - Best fitness: 34629.4
+Generation 8 - Best fitness: 34727.0
+Generation 9 - Best fitness: 34650.6
+Generation 10 - Best fitness: 34496.2
+Generation 11 - Best fitness: 34578.4
+Generation 12 - Best fitness: 34486.0
+Generation 13 - Best fitness: 34581.2
+Generation 14 - Best fitness: 34605.8
+Generation 15 - Best fitness: 34607.0
+Generation 16 - Best fitness: 34572.0
+Generation 17 - Best fitness: 34478.8
+Generation 18 - Best fitness: 34620.0
+Generation 19 - Best fitness: 34635.8
+Generation 20 - Best fitness: 34569.0
+Generation 21 - Best fitness: 34698.6
+Generation 22 - Best fitness: 34670.0
+Generation 23 - Best fitness: 34267.8
+Generation 24 - Best fitness: 34601.0
+Generation 25 - Best fitness: 34474.2
+Generation 26 - Best fitness: 34552.8
+Generation 27 - Best fitness: 34566.4
+Generation 28 - Best fitness: 34613.0
+Generation 29 - Best fitness: 34359.8
+Generation 30 - Best fitness: 34478.2
+
+Random vaccination:
+Run 1 - Infections: 34900
+Run 2 - Infections: 34911
+Run 3 - Infections: 35184
+Run 4 - Infections: 35251
+Run 5 - Infections: 35312
+Run 6 - Infections: 35226
+Run 7 - Infections: 35012
+Run 8 - Infections: 35621
+Run 9 - Infections: 35078
+Run 10 - Infections: 34881
+Run 11 - Infections: 34384
+Run 12 - Infections: 34224
+Run 13 - Infections: 34804
+Run 14 - Infections: 35371
+Run 15 - Infections: 35306
+Run 16 - Infections: 34755
+Run 17 - Infections: 35176
+Run 18 - Infections: 34376
+Run 19 - Infections: 34840
+Run 20 - Infections: 35105
+Run 21 - Infections: 35085
+Run 22 - Infections: 34775
+Run 23 - Infections: 35474
+Run 24 - Infections: 34823
+Run 25 - Infections: 34110
+Run 26 - Infections: 34751
+Run 27 - Infections: 35215
+Run 28 - Infections: 35136
+Run 29 - Infections: 35153
+Run 30 - Infections: 34790
+Mean infections: 34967.63333333333
+Standard deviation: 357.49670684119434
+
+Evolved vaccination:
+Run 1 - Infections: 34911
+Run 2 - Infections: 35100
+Run 3 - Infections: 34375
+Run 4 - Infections: 34737
+Run 5 - Infections: 34613
+Run 6 - Infections: 34883
+Run 7 - Infections: 35050
+Run 8 - Infections: 34645
+Run 9 - Infections: 34543
+Run 10 - Infections: 34723
+Run 11 - Infections: 34156
+Run 12 - Infections: 34544
+Run 13 - Infections: 34716
+Run 14 - Infections: 34157
+Run 15 - Infections: 34958
+Run 16 - Infections: 34703
+Run 17 - Infections: 34653
+Run 18 - Infections: 34559
+Run 19 - Infections: 34631
+Run 20 - Infections: 34501
+Run 21 - Infections: 34463
+Run 22 - Infections: 34423
+Run 23 - Infections: 33717
+Run 24 - Infections: 34935
+Run 25 - Infections: 34675
+Run 26 - Infections: 34008
+Run 27 - Infections: 35009
+Run 28 - Infections: 34202
+Run 29 - Infections: 34363
+Run 30 - Infections: 34866
+Mean infections: 34593.96666666667
+Standard deviation: 323.39241491257724
+
+Improvement (%): 1.068607254899524
+
+Experiment 3
+Generation 0 - Best fitness: 34731.2
+Generation 1 - Best fitness: 34869.6
+Generation 2 - Best fitness: 34746.6
+Generation 3 - Best fitness: 34651.0
+Generation 4 - Best fitness: 34643.4
+Generation 5 - Best fitness: 34749.0
+Generation 6 - Best fitness: 34744.4
+Generation 7 - Best fitness: 34684.8
+Generation 8 - Best fitness: 34569.6
+Generation 9 - Best fitness: 34647.8
+Generation 10 - Best fitness: 34529.4
+Generation 11 - Best fitness: 34489.4
+Generation 12 - Best fitness: 34511.6
+Generation 13 - Best fitness: 34524.2
+Generation 14 - Best fitness: 34653.8
+Generation 15 - Best fitness: 34522.6
+Generation 16 - Best fitness: 34541.6
+Generation 17 - Best fitness: 34620.2
+Generation 18 - Best fitness: 34611.4
+Generation 19 - Best fitness: 34515.0
+Generation 20 - Best fitness: 34442.2
+Generation 21 - Best fitness: 34363.4
+Generation 22 - Best fitness: 34520.2
+Generation 23 - Best fitness: 34457.4
+Generation 24 - Best fitness: 34521.6
+Generation 25 - Best fitness: 34479.4
+Generation 26 - Best fitness: 34418.2
+Generation 27 - Best fitness: 34365.2
+Generation 28 - Best fitness: 34280.0
+Generation 29 - Best fitness: 34402.6
+Generation 30 - Best fitness: 34293.2
+
+Random vaccination:
+Run 1 - Infections: 35317
+Run 2 - Infections: 34852
+Run 3 - Infections: 34816
+Run 4 - Infections: 34864
+Run 5 - Infections: 34582
+Run 6 - Infections: 35173
+Run 7 - Infections: 35293
+Run 8 - Infections: 35293
+Run 9 - Infections: 34731
+Run 10 - Infections: 34662
+Run 11 - Infections: 35045
+Run 12 - Infections: 34904
+Run 13 - Infections: 34996
+Run 14 - Infections: 35360
+Run 15 - Infections: 35347
+Run 16 - Infections: 34584
+Run 17 - Infections: 34770
+Run 18 - Infections: 34883
+Run 19 - Infections: 35730
+Run 20 - Infections: 35076
+Run 21 - Infections: 34914
+Run 22 - Infections: 34495
+Run 23 - Infections: 35271
+Run 24 - Infections: 34804
+Run 25 - Infections: 34827
+Run 26 - Infections: 35114
+Run 27 - Infections: 35148
+Run 28 - Infections: 34908
+Run 29 - Infections: 34550
+Run 30 - Infections: 34976
+Mean infections: 34976.166666666664
+Standard deviation: 288.33016076920467
+
+Evolved vaccination:
+Run 1 - Infections: 34535
+Run 2 - Infections: 34306
+Run 3 - Infections: 34604
+Run 4 - Infections: 34808
+Run 5 - Infections: 34702
+Run 6 - Infections: 34722
+Run 7 - Infections: 34655
+Run 8 - Infections: 34134
+Run 9 - Infections: 34561
+Run 10 - Infections: 34081
+Run 11 - Infections: 34386
+Run 12 - Infections: 34515
+Run 13 - Infections: 34428
+Run 14 - Infections: 34846
+Run 15 - Infections: 34741
+Run 16 - Infections: 34486
+Run 17 - Infections: 34684
+Run 18 - Infections: 34251
+Run 19 - Infections: 34596
+Run 20 - Infections: 34734
+Run 21 - Infections: 34747
+Run 22 - Infections: 34259
+Run 23 - Infections: 34733
+Run 24 - Infections: 34526
+Run 25 - Infections: 34392
+Run 26 - Infections: 34483
+Run 27 - Infections: 34190
+Run 28 - Infections: 34628
+Run 29 - Infections: 33985
+Run 30 - Infections: 34642
+Mean infections: 34512.0
+Standard deviation: 228.01088903217183
+
+Improvement (%): 1.327094164121276
+
+Experiment 4
+Generation 0 - Best fitness: 34761.4
+Generation 1 - Best fitness: 34581.6
+Generation 2 - Best fitness: 34667.6
+Generation 3 - Best fitness: 34596.4
+Generation 4 - Best fitness: 34536.6
+Generation 5 - Best fitness: 34661.8
+Generation 6 - Best fitness: 34758.0
+Generation 7 - Best fitness: 34648.6
+Generation 8 - Best fitness: 34657.6
+Generation 9 - Best fitness: 34577.8
+Generation 10 - Best fitness: 34486.6
+Generation 11 - Best fitness: 34672.2
+Generation 12 - Best fitness: 34522.4
+Generation 13 - Best fitness: 34501.8
+Generation 14 - Best fitness: 34463.0
+Generation 15 - Best fitness: 34378.0
+Generation 16 - Best fitness: 34587.0
+Generation 17 - Best fitness: 34595.2
+Generation 18 - Best fitness: 34571.0
+Generation 19 - Best fitness: 34568.0
+Generation 20 - Best fitness: 34700.2
+Generation 21 - Best fitness: 34637.6
+Generation 22 - Best fitness: 34671.2
+Generation 23 - Best fitness: 34440.6
+Generation 24 - Best fitness: 34445.4
+Generation 25 - Best fitness: 34558.4
+Generation 26 - Best fitness: 34498.0
+Generation 27 - Best fitness: 34475.8
+Generation 28 - Best fitness: 34323.2
+Generation 29 - Best fitness: 34516.8
+Generation 30 - Best fitness: 34426.8
+
+Random vaccination:
+Run 1 - Infections: 34794
+Run 2 - Infections: 35116
+Run 3 - Infections: 34853
+Run 4 - Infections: 35292
+Run 5 - Infections: 35231
+Run 6 - Infections: 34820
+Run 7 - Infections: 35083
+Run 8 - Infections: 34765
+Run 9 - Infections: 35135
+Run 10 - Infections: 34402
+Run 11 - Infections: 34974
+Run 12 - Infections: 34614
+Run 13 - Infections: 35091
+Run 14 - Infections: 34994
+Run 15 - Infections: 35273
+Run 16 - Infections: 35033
+Run 17 - Infections: 35420
+Run 18 - Infections: 35063
+Run 19 - Infections: 35089
+Run 20 - Infections: 34924
+Run 21 - Infections: 34865
+Run 22 - Infections: 35254
+Run 23 - Infections: 35546
+Run 24 - Infections: 34447
+Run 25 - Infections: 34891
+Run 26 - Infections: 35535
+Run 27 - Infections: 35145
+Run 28 - Infections: 34779
+Run 29 - Infections: 34564
+Run 30 - Infections: 34970
+Mean infections: 34998.73333333333
+Standard deviation: 285.2541435926595
+
+Evolved vaccination:
+Run 1 - Infections: 34077
+Run 2 - Infections: 34885
+Run 3 - Infections: 34603
+Run 4 - Infections: 34928
+Run 5 - Infections: 34399
+Run 6 - Infections: 34813
+Run 7 - Infections: 34504
+Run 8 - Infections: 34247
+Run 9 - Infections: 34583
+Run 10 - Infections: 34174
+Run 11 - Infections: 34341
+Run 12 - Infections: 34733
+Run 13 - Infections: 34880
+Run 14 - Infections: 34590
+Run 15 - Infections: 34639
+Run 16 - Infections: 34421
+Run 17 - Infections: 34423
+Run 18 - Infections: 34281
+Run 19 - Infections: 34071
+Run 20 - Infections: 34522
+Run 21 - Infections: 34355
+Run 22 - Infections: 34784
+Run 23 - Infections: 34561
+Run 24 - Infections: 34353
+Run 25 - Infections: 34512
+Run 26 - Infections: 34120
+Run 27 - Infections: 34329
+Run 28 - Infections: 34241
+Run 29 - Infections: 34526
+Run 30 - Infections: 34806
+Mean infections: 34490.03333333333
+Standard deviation: 246.4620672126091
+
+Improvement (%): 1.4534811736043698
+
+Experiment 5
+Generation 0 - Best fitness: 34828.8
+Generation 1 - Best fitness: 34717.6
+Generation 2 - Best fitness: 34588.0
+Generation 3 - Best fitness: 34678.4
+Generation 4 - Best fitness: 34638.4
+Generation 5 - Best fitness: 34611.8
+Generation 6 - Best fitness: 34662.0
+Generation 7 - Best fitness: 34572.0
+Generation 8 - Best fitness: 34648.2
+Generation 9 - Best fitness: 34689.8
+Generation 10 - Best fitness: 34591.2
+Generation 11 - Best fitness: 34648.2
+Generation 12 - Best fitness: 34697.0
+Generation 13 - Best fitness: 34559.2
+Generation 14 - Best fitness: 34556.6
+Generation 15 - Best fitness: 34447.6
+Generation 16 - Best fitness: 34530.0
+Generation 17 - Best fitness: 34591.4
+Generation 18 - Best fitness: 34520.8
+Generation 19 - Best fitness: 34467.0
+Generation 20 - Best fitness: 34688.4
+Generation 21 - Best fitness: 34627.8
+Generation 22 - Best fitness: 34682.6
+Generation 23 - Best fitness: 34635.0
+Generation 24 - Best fitness: 34523.6
+Generation 25 - Best fitness: 34559.0
+Generation 26 - Best fitness: 34508.0
+Generation 27 - Best fitness: 34612.8
+Generation 28 - Best fitness: 34422.0
+Generation 29 - Best fitness: 34335.8
+Generation 30 - Best fitness: 34551.8
+
+Random vaccination:
+Run 1 - Infections: 34861
+Run 2 - Infections: 34651
+Run 3 - Infections: 34830
+Run 4 - Infections: 35011
+Run 5 - Infections: 34878
+Run 6 - Infections: 35257
+Run 7 - Infections: 35091
+Run 8 - Infections: 34673
+Run 9 - Infections: 35344
+Run 10 - Infections: 35485
+Run 11 - Infections: 35128
+Run 12 - Infections: 35419
+Run 13 - Infections: 34788
+Run 14 - Infections: 34313
+Run 15 - Infections: 34692
+Run 16 - Infections: 34615
+Run 17 - Infections: 35276
+Run 18 - Infections: 34882
+Run 19 - Infections: 35026
+Run 20 - Infections: 34747
+Run 21 - Infections: 35306
+Run 22 - Infections: 35073
+Run 23 - Infections: 34373
+Run 24 - Infections: 35126
+Run 25 - Infections: 35630
+Run 26 - Infections: 34961
+Run 27 - Infections: 34772
+Run 28 - Infections: 35156
+Run 29 - Infections: 34909
+Run 30 - Infections: 34795
+Mean infections: 34968.933333333334
+Standard deviation: 312.4233349637716
+
+Evolved vaccination:
+Run 1 - Infections: 34333
+Run 2 - Infections: 34160
+Run 3 - Infections: 34328
+Run 4 - Infections: 34804
+Run 5 - Infections: 34838
+Run 6 - Infections: 34558
+Run 7 - Infections: 34763
+Run 8 - Infections: 35004
+Run 9 - Infections: 34631
+Run 10 - Infections: 34695
+Run 11 - Infections: 34552
+Run 12 - Infections: 34340
+Run 13 - Infections: 34823
+Run 14 - Infections: 34775
+Run 15 - Infections: 34183
+Run 16 - Infections: 34265
+Run 17 - Infections: 34303
+Run 18 - Infections: 34356
+Run 19 - Infections: 34483
+Run 20 - Infections: 34705
+Run 21 - Infections: 34561
+Run 22 - Infections: 34436
+Run 23 - Infections: 34826
+Run 24 - Infections: 34681
+Run 25 - Infections: 34347
+Run 26 - Infections: 35229
+Run 27 - Infections: 34382
+Run 28 - Infections: 34478
+Run 29 - Infections: 34982
+Run 30 - Infections: 34640
+Mean infections: 34582.03333333333
+Standard deviation: 262.182548057164
+
+Improvement (%): 1.1064106425894262
