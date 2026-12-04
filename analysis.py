@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 allBaselineResults = []
 allEvolvedResults = []
@@ -77,3 +78,51 @@ for i in range(5):
     print("Maximum:", np.max(allEvolvedResults[i]))
 
     print("\nImprovement (%):", allImprovements[i])
+
+
+meanFitness = np.mean(allFitnessHistories, axis=0)
+
+#Plot fitness (evolved)
+plt.figure(figsize=(10, 6))
+
+for i in range(5):
+    plt.plot(
+        allFitnessHistories[i],
+        label=f"Experiment {i + 1}",
+        alpha=0.5
+    )
+
+plt.plot(
+    meanFitness,
+    color="black",
+    linewidth=2,
+    label="Mean fitness"
+)
+
+plt.xlabel("Generation")
+plt.ylabel("Best fitness (mean cumulative infections)")
+plt.title("Fitness development over generations")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+#Boxplot
+baselineResults = np.concatenate(allBaselineResults)
+evolvedResults = np.concatenate(allEvolvedResults)
+
+plt.figure(figsize=(8, 6))
+
+plt.boxplot(
+    [baselineResults, evolvedResults],
+    tick_labels=["Random vaccination", "Evolved vaccination"],
+    showmeans=True
+)
+
+plt.ylabel("Cumulative infection events")
+plt.title("Comparison of vaccination strategies")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+
+
+
+plt.show()
