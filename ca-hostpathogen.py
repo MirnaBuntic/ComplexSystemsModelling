@@ -4,7 +4,7 @@ from pylab import *
 import numpy as np
 from matplotlib.colors import ListedColormap
 
-# Model parameters
+#Model parameters
 width = 50
 height = 50
 initialInfections = 25
