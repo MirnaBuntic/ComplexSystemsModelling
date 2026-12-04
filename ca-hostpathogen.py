@@ -247,9 +247,6 @@ def run_evolve(vaccinatedCells, runs=5):
 
     return results
 
-#pycxsimulator.GUI().start(func=[initialize, observe, update])
-
-#baseLineResults = run_baseline(5)
 
 for experiment in range(1, 6):
 
@@ -285,7 +282,7 @@ for experiment in range(1, 6):
     print("\nImprovement (%):", improvement)
 
     
-    # Save experiment results
+    #Save experiment results
     np.savez(
         f"experiments/experiment_{experiment}.npz",
         baselineResults=baselineResults,
