@@ -284,4 +284,15 @@ for experiment in range(1, 6):
 
     print("\nImprovement (%):", improvement)
 
+    
+    # Save experiment results
+    np.savez(
+        f"experiment_{experiment}.npz",
+        baselineResults=baselineResults,
+        evolvedResults=evolvedResults,
+        fitnessHistory=fitnessHistory,
+        bestCandidate=bestCandidate,
+        improvement=improvement
+    )
+
 
