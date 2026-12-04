@@ -251,33 +251,37 @@ def run_evolve(vaccinatedCells, runs=5):
 
 #baseLineResults = run_baseline(5)
 
-#Evolution
-np.random.seed(100)
+for experiment in range(1, 6):
 
-bestCandidate, fitnessHistory = evolve(
-    generations=2,
-    populationSize=3,
-    fitnessRuns=5
-)
+    print("\nExperiment", experiment)
 
-#Baseline evaluation
-np.random.seed(200)
+    #Evolution
+    np.random.seed(100 + experiment)
 
-print("\nRandom vaccination:")
-baselineResults = run_baseline(5)
+    bestCandidate, fitnessHistory = evolve(
+        generations=30,
+        populationSize=5,
+        fitnessRuns=5
+    )
 
-#Evolved strategy evaluation
-np.random.seed(300)
+    #Baseline evaluation
+    np.random.seed(200 + experiment)
 
-print("\nEvolved vaccination:")
-evolvedResults = run_evolve(bestCandidate, runs=5)
+    print("\nRandom vaccination:")
+    baselineResults = run_baseline(30)
 
-#Compare vaccination strategies
-baselineMean = np.mean(baselineResults)
-evolvedMean = np.mean(evolvedResults)
+    #Evolved strategy evaluation
+    np.random.seed(300 + experiment)
 
-improvement = ((baselineMean - evolvedMean) / baselineMean) * 100
+    print("\nEvolved vaccination:")
+    evolvedResults = run_evolve(bestCandidate, runs=30)
 
-print("\nImprovement (%):", improvement)
+    #Compare vaccination strategies
+    baselineMean = np.mean(baselineResults)
+    evolvedMean = np.mean(evolvedResults)
+
+    improvement = ((baselineMean - evolvedMean) / baselineMean) * 100
+
+    print("\nImprovement (%):", improvement)
 
 
