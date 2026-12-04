@@ -185,6 +185,14 @@ def mutate(vaccinatedCells, swaps=3):
 
     return mutatedCells
 
+def select_best_candidate(population, fitnessValues):
+
+    bestIndex = np.argmin(fitnessValues)
+    bestCandidate = population[bestIndex]
+    bestFitness = fitnessValues[bestIndex]
+
+    return bestCandidate, bestFitness
+
 #pycxsimulator.GUI().start(func=[initialize, observe, update])
 
 #baseLineResults = run_baseline(5)
