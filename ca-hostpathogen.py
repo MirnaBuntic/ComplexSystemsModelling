@@ -153,7 +153,7 @@ def fitness(vaccinatedCells, runs=5):
     results = []
 
     for i in range(runs):
-        totalInfections, history = run_simulation(vaccinatedCells)
+        totalInfections, _ = run_simulation(vaccinatedCells)
 
         results.append(totalInfections)
 
@@ -236,7 +236,7 @@ def run_evolve(vaccinatedCells, runs=5):
     results = []
 
     for i in range(runs):
-        totalInfections, history = run_simulation(vaccinatedCells)
+        totalInfections, _ = run_simulation(vaccinatedCells)
 
         results.append(totalInfections)
 
