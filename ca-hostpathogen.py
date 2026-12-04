@@ -149,9 +149,21 @@ def run_baseline(runs=5):
 
     return results
 
+def fitness(vaccinatedCells, runs=5):
+    results = []
+
+    for i in range(runs):
+        totalInfections, history = run_simulation(vaccinatedCells)
+
+        results.append(totalInfections)
+
+    return np.mean(results)
+
 #pycxsimulator.GUI().start(func=[initialize, observe, update])
 
-baseLineResults = run_baseline(5)
+#baseLineResults = run_baseline(5)
+
+
 
 
 
