@@ -1,7 +1,6 @@
-Baseline pilot experiment
+BASELINE PILOT EXPERIMENT
 
 Model parameters:
-
 Grid size: 50 x 50
 Initial infections: 25
 Infection rate: 0.85
@@ -12,7 +11,6 @@ Maximum time steps: 100
 Number of simulations: 5
 
 Results:
-
 Run 1 - Infections: 35330
 Run 2 - Infections: 35441
 Run 3 - Infections: 34594
@@ -20,3 +18,46 @@ Run 4 - Infections: 34961
 Run 5 - Infections: 35450
 Mean infections: 35155.2
 Standard deviation: 371.417150923325
+
+
+COMPARITIVE PILOT EXPERIMENT
+
+Evolutionary parameters:
+Generations: 2
+Population size: 3
+Fitness runs: 5
+Mutation swaps: 3
+
+Evaluation parameters:
+Baseline runs: 5
+Evolved strategy runs: 5
+
+Random seeds:
+Evolution: 100
+Baseline: 200
+Evolved evaluation: 300
+
+Results:
+Generation 0 - Best fitness: 34846.8
+Generation 1 - Best fitness: 35065.4
+Generation 2 - Best fitness: 34999.6
+
+Random vaccination:
+Run 1 - Infections: 34722
+Run 2 - Infections: 34617
+Run 3 - Infections: 35119
+Run 4 - Infections: 35129
+Run 5 - Infections: 35298
+Mean infections: 34977.0
+Standard deviation: 291.9477693012913
+
+Evolved vaccination:
+Run 1 - Infections: 35102
+Run 2 - Infections: 34846
+Run 3 - Infections: 35024
+Run 4 - Infections: 35022
+Run 5 - Infections: 34944
+Mean infections: 34987.6
+Standard deviation: 96.88549943102942
+
+Improvement (%): -0.0303056294136105
