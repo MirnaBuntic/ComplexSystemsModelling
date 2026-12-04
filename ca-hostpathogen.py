@@ -157,7 +157,7 @@ def fitness(vaccinatedCells, runs=5):
 
         results.append(totalInfections)
 
-    return np.mean(results)
+    return float(np.mean(results))
 
 def mutate(vaccinatedCells, swaps=3):
 
@@ -193,9 +193,49 @@ def select_best_candidate(population, fitnessValues):
 
     return bestCandidate, bestFitness
 
+def evolve(generations=30, populationSize=5, fitnessRuns=5):
+
+    population = []
+
+    for i in range(populationSize):
+        population.append(random_vaccination())
+
+    fitnessHistory = []
+
+    for generation in range(generations + 1):
+
+        #Evaluate population
+        fitnessValues = []
+
+        for candidate in population:
+            fitnessValue = fitness(candidate, runs=fitnessRuns)
+            fitnessValues.append(fitnessValue)
+
+        bestCandidate, bestFitness = select_best_candidate(
+            population, fitnessValues
+        )
+
+        fitnessHistory.append(bestFitness)
+
+        print("Generation", generation,
+              "- Best fitness:", bestFitness)
+
+        if generation == generations:
+            break
+
+        #Create next generation
+        population = [bestCandidate]
+
+        #Create 4 mutated candidates
+        for i in range(populationSize - 1):
+            population.append(mutate(bestCandidate))
+
+    return bestCandidate, fitnessHistory
+
 #pycxsimulator.GUI().start(func=[initialize, observe, update])
 
 #baseLineResults = run_baseline(5)
+
 
 
 
