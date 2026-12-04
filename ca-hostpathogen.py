@@ -287,7 +287,7 @@ for experiment in range(1, 6):
     
     # Save experiment results
     np.savez(
-        f"experiment_{experiment}.npz",
+        f"experiments/experiment_{experiment}.npz",
         baselineResults=baselineResults,
         evolvedResults=evolvedResults,
         fitnessHistory=fitnessHistory,
