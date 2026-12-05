@@ -98,38 +98,33 @@ def update():
 def run_simulation(vaccinatedCells=None):
     initialize(vaccinatedCells)
 
-    infectionHistory = []
-
     #Count initial infections
-    infectedCount = int(np.count_nonzero(config == INFECTED))
-    infectionHistory.append(infectedCount)
+    totalInfections = int(np.count_nonzero(config == INFECTED))
 
     #Run the epidemic simulation
     for step in range(maxSteps):
-
-        if infectedCount == 0:
-            break
-
         update()
 
-        infectedCount = int(np.count_nonzero(config == INFECTED))
-        infectionHistory.append(infectedCount)
+        newInfections = np.count_nonzero(config == INFECTED)
+        totalInfections += newInfections
 
-    cumulativeInfections = sum(infectionHistory)
+        if newInfections == 0:
+            break
 
-    return cumulativeInfections, infectionHistory
+    return totalInfections
 
-def run_baseline(runs=5):
+def run_baseline(runs):
     results = []
 
     for i in range(runs):
-        totalInfections, history = run_simulation()
+        totalInfections = run_simulation()
 
         results.append(totalInfections)
 
         print("Run", i + 1, "- Infections:", totalInfections)
 
-    print("Mean infections:", np.mean(results))
+    print("Baseline results:")
+    print("Mean:", np.mean(results))
     print("Standard deviation:", np.std(results, ddof=1))
 
     return results
@@ -138,9 +133,7 @@ def fitness(vaccinatedCells, runs=5):
     results = []
 
     for i in range(runs):
-        totalInfections, _ = run_simulation(vaccinatedCells)
-
-        results.append(totalInfections)
+        results.append(run_simulation(vaccinatedCells))
 
     return float(np.mean(results))
 
@@ -149,8 +142,10 @@ def mutate(vaccinatedCells, swaps=3):
     mutatedCells = vaccinatedCells.copy()
 
     #Unvaccinated cells
-    allCells = np.arange(width * height)
-    unvaccinatedCells = np.setdiff1d(allCells, vaccinatedCells)
+    unvaccinatedCells = np.setdiff1d(
+        np.arange(width * height),
+        vaccinatedCells
+    )
 
     #Vaccinations to replace
     positions = np.random.choice(
@@ -221,7 +216,7 @@ def run_evolve(vaccinatedCells, runs=5):
     results = []
 
     for i in range(runs):
-        totalInfections, _ = run_simulation(vaccinatedCells)
+        totalInfections = run_simulation(vaccinatedCells)
 
         results.append(totalInfections)
 
