@@ -171,44 +171,56 @@ def selection(candidates, fitnessValues):
 
     return candidates[bestIndex], fitnessValues[bestIndex]
 
-def evolve(generations=30, populationSize=5, fitnessRuns=5):
+def evolve(generations=30, candidateCount=5, swaps=3, runs=5):
 
-    population = []
+    #Create initial population
+    candidates = []
 
-    for i in range(populationSize):
-        population.append(random_vaccination())
+    for i in range(candidateCount):
+        candidates.append(random_vaccination())
 
-    fitnessHistory = []
+    #Evaluate initial population
+    fitnessValues = []
 
-    for generation in range(generations + 1):
+    for candidate in candidates:
+        fitnessValues.append(fitness(candidate, runs))
 
-        #Evaluate population
+    #Initial selection
+    parent, parentFitness = selection(candidates, fitnessValues)
+
+    fitnessHistory = [parentFitness]
+
+    print("Initial fitness:", parentFitness)
+
+    #Evolution
+    for generation in range(generations):
+
+        #Include parent
+        candidates = [parent]
+
+        #Generate offspring
+        for i in range(candidateCount - 1):
+            offspring = mutate(parent, swaps)
+            candidates.append(offspring)
+
+        #Evaluate candidates
         fitnessValues = []
 
-        for candidate in population:
-            fitnessValue = fitness(candidate, runs=fitnessRuns)
-            fitnessValues.append(fitnessValue)
+        for candidate in candidates:
+            fitnessValues.append(fitness(candidate, runs))
 
-        bestCandidate, bestFitness = selection(
-            population, fitnessValues
+        #Selection
+        parent, parentFitness = selection(
+            candidates,
+            fitnessValues
         )
 
-        fitnessHistory.append(bestFitness)
+        fitnessHistory.append(parentFitness)
 
-        print("Generation", generation,
-              "- Best fitness:", bestFitness)
+        print("Generation", generation + 1,
+              "- Fitness:", parentFitness)
 
-        if generation == generations:
-            break
-
-        #Create next generation
-        population = [bestCandidate]
-
-        #Create 4 mutated candidates
-        for i in range(populationSize - 1):
-            population.append(mutate(bestCandidate))
-
-    return bestCandidate, fitnessHistory
+    return parent, fitnessHistory
 
 def run_evolve(vaccinatedCells, runs=5):
     results = []
@@ -220,11 +232,14 @@ def run_evolve(vaccinatedCells, runs=5):
 
         print("Run", i + 1, "- Infections:", totalInfections)
 
-    print("Mean infections:", np.mean(results))
+    print("Evolved results:")
+    print("Mean:", np.mean(results))
     print("Standard deviation:", np.std(results, ddof=1))
 
     return results
 
+
+evaluationRuns = 30
 
 for experiment in range(1, 6):
 
@@ -232,24 +247,18 @@ for experiment in range(1, 6):
 
     #Evolution
     np.random.seed(100 + experiment)
-
-    bestCandidate, fitnessHistory = evolve(
-        generations=30,
-        populationSize=5,
-        fitnessRuns=5
-    )
+    bestCandidate, fitnessHistory = evolve()
 
     #Baseline evaluation
     np.random.seed(200 + experiment)
-
     print("\nRandom vaccination:")
-    baselineResults = run_baseline(30)
+    baselineResults = run_baseline(evaluationRuns)
 
     #Evolved strategy evaluation
     np.random.seed(300 + experiment)
 
     print("\nEvolved vaccination:")
-    evolvedResults = run_evolve(bestCandidate, runs=30)
+    evolvedResults = run_evolve(bestCandidate, evaluationRuns)
 
     #Compare vaccination strategies
     baselineMean = np.mean(baselineResults)
