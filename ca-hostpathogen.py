@@ -74,9 +74,7 @@ def update():
             if state == EMPTY:
                 for dx in range(-1, 2):
                     for dy in range(-1, 2):
-                        neighbor = config[(y+dy)%height, (x+dx)%width]
-
-                        if neighbor == HEALTHY or neighbor == VACCINATED:
+                        if config[(y+dy)%height, (x+dx)%width] == HEALTHY or config[(y+dy)%height, (x+dx)%width] == VACCINATED:
                             if random() < regrowthRate:
                                 state = HEALTHY
             #Infection
