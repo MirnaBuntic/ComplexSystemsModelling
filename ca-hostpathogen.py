@@ -1,8 +1,5 @@
-import pycxsimulator
-import matplotlib
 from pylab import *
 import numpy as np
-from matplotlib.colors import ListedColormap
 
 #Model parameters
 width = 50
@@ -11,7 +8,6 @@ initialInfections = 25
 infectionRate = 0.85
 regrowthRate = 0.15
 maxSteps = 100
-
 vaccinationRate = 0.20
 
 #Cell states
@@ -22,7 +18,7 @@ VACCINATED = 3
 
 def random_vaccination():
     totalCells = width * height
-    vaccinationBudget = int(totalCells * vaccinationRate)
+    vaccinationBudget = int(totalCells * vaccinationRate) #500
 
     vaccinatedCells = np.random.choice(
         totalCells,
@@ -46,7 +42,11 @@ def initialize(vaccinatedCells=None):
 
     config.flat[vaccinatedCells] = VACCINATED 
 
-    unvaccinatedCells = np.flatnonzero(config == HEALTHY)
+    unvaccinatedCells = []
+
+    for cell in range(width * height):
+        if cell not in vaccinatedCells:
+            unvaccinatedCells.append(cell)
 
     #Infections
     infectedCells = np.random.choice(
@@ -60,19 +60,6 @@ def initialize(vaccinatedCells=None):
     #New grid for next time step
     nextConfig = np.zeros_like(config)
 
-def observe():
-    cla()
-
-    colors = ListedColormap([
-        'blue',
-        'green',
-        'red',
-        'purple'
-    ])
-
-    imshow(config, vmin = 0, vmax = 3, cmap = colors, interpolation='nearest')
-    axis('image')
-    title('t = ' + str(time))
 
 def update():
     global time, config, nextConfig
