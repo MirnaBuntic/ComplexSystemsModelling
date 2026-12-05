@@ -165,13 +165,11 @@ def mutate(vaccinatedCells, swaps=3):
 
     return mutatedCells
 
-def select_best_candidate(population, fitnessValues):
+def selection(candidates, fitnessValues):
 
     bestIndex = np.argmin(fitnessValues)
-    bestCandidate = population[bestIndex]
-    bestFitness = fitnessValues[bestIndex]
 
-    return bestCandidate, bestFitness
+    return candidates[bestIndex], fitnessValues[bestIndex]
 
 def evolve(generations=30, populationSize=5, fitnessRuns=5):
 
@@ -191,7 +189,7 @@ def evolve(generations=30, populationSize=5, fitnessRuns=5):
             fitnessValue = fitness(candidate, runs=fitnessRuns)
             fitnessValues.append(fitnessValue)
 
-        bestCandidate, bestFitness = select_best_candidate(
+        bestCandidate, bestFitness = selection(
             population, fitnessValues
         )
 
